@@ -97,7 +97,7 @@ The system tracks all operations in an `audit_logs` table:
 
 ---
 
-## API Documentation (v1)
+## API Documentation
 
 ### `POST /api/v1/sync`
 Synchronizes Communities and Farmers using `external_id`. Returns a summary of synced records and a list of any per-record failures. 
