@@ -7,7 +7,6 @@ This project implements a robust backend service designed to handle offline-firs
 - [Setup & Installation](#setup--installation)
 - [API Documentation](#3-api-documentation)
 - [System Architecture & Sync Strategy](#system-architecture--sync-strategy)
-- [API Documentation (v1)](#api-documentation-v1)
 - [Design Note (Sync Strategy & Trade-offs)](#-design-note-sync-strategy--trade-offs)
 - [Automated Testing](#automated-testing)
 
