@@ -1,0 +1,9 @@
+{
+    "agents": [
+        "gemini"
+    ],
+    "guidelines": true,
+    "skills": [
+        "pest-testing"
+    ]
+}
