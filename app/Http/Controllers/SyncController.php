@@ -7,6 +7,7 @@ use App\Http\Requests\SyncRequest;
 use App\Services\AuditLogService;
 use App\Services\SyncService;
 use Illuminate\Http\JsonResponse;
+use Dedoc\Scramble\Attributes\Response;
 
 class SyncController extends Controller
 {
@@ -14,6 +15,17 @@ class SyncController extends Controller
     {
     }
 
+    /**
+     * Synchronize offline data.
+     * 
+     * Handles bulk upsert of communities and farmers. Uses external_id for deduplication 
+     * and implements Last-Write-Wins logic based on updated_at.
+     */
+    #[Response(
+        status: 207,
+        description: 'Sync processing completed',
+        type: 'array{success: bool, message: string, data: array{communities: int, farmers: int, failures: list<array{external_id: string, error: string}>}}'
+    )]
     public function sync(SyncRequest $request, SyncService $syncService): JsonResponse
     {
         try {

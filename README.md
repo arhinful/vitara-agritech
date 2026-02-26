@@ -5,6 +5,7 @@ This project implements a robust backend service designed to handle offline-firs
 ## Table of Contents
 - [Objective Overview](#objective-overview)
 - [Setup & Installation](#setup--installation)
+- [API Documentation](#3-api-documentation)
 - [System Architecture & Sync Strategy](#system-architecture--sync-strategy)
 - [API Documentation (v1)](#api-documentation-v1)
 - [Design Note (Sync Strategy & Trade-offs)](#-design-note-sync-strategy--trade-offs)
@@ -63,6 +64,11 @@ It tackles common difficulties with offline sync:
    ```
    The API will be available at `http://localhost:8000/api/v1`.
 
+### 3. API Documentation
+The project uses **Scramble** for automated OpenAPI documentation.
+- **Interactive Documentation:** `http://localhost:8000/docs/api`
+- **OpenAPI Spec (JSON):** `http://localhost:8000/docs/api.json`
+
 ---
 
 ## System Architecture & Sync Strategy
@@ -94,26 +100,6 @@ The system tracks all operations in an `audit_logs` table:
 - **Request Monitoring:** All incoming requests are logged via global middleware (`log_type: request`).
 - **Action Tracking:** Specific business outcomes (success/error) are logged within controllers (`log_type: action`).
 - **Data Captured:** Captures client IP address, full requested URL, payload, and custom metadata.
-
----
-
-## API Documentation
-
-### `POST /api/v1/sync`
-Synchronizes Communities and Farmers using `external_id`. Returns a summary of synced records and a list of any per-record failures. 
-- **Status:** `207 Multi-Status`
-- **Identifier:** Uses `external_id`
-
-### `GET /api/v1/communities`
-Returns a paginated list of communities with their associated farmers.
-
-### `GET /api/v1/farmers`
-Returns a paginated list of farmers with their parent community.
-
-### `GET /api/v1/audit-logs`
-Returns a paginated list of all system audit logs.
-
----
 
 ## 📝 Design Note (Sync Strategy & Trade-offs)
 
